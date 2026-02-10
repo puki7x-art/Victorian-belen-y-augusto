@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Belén & Augusto</title>
+
+<style>
+body{
+  margin:0;
+  background:#0d0b0b;
+  font-family: "Times New Roman", serif;
+  display:flex;
+  justify-content:center;
+  padding:90px 0;
+  color:#e8dcdc;
+}
+
+/* SOBRE */
+.envelope{
+  width:320px;
+  height:190px;
+  background:#2a0f14;
+  border:3px solid #5a1f2a;
+  cursor:pointer;
+  position:relative;
+}
+.envelope::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg, transparent 50%, #3a141c 50%);
+}
+
+/* CARTA */
+.letter{
+  max-width:380px;
+  background:#140b0e;
+  padding:42px;
+  border:6px double #6b1f2b;
+  box-shadow:0 0 50px rgba(0,0,0,0.8);
+  opacity:0;
+  transform:translateY(40px);
+  transition:2s;
+  line-height:2;
+}
+
+h1{
+  font-family: Georgia, serif;
+  font-size:26px;
+  text-align:center;
+  margin-bottom:30px;
+  color:#c08b8b;
+}
+
+/* FOTOS */
+.photo{
+  width:100%;
+  margin:22px 0;
+  padding:10px;
+  background:#1d0d11;
+  border:3px solid #6b1f2b;
+}
+.photo img{
+  width:100%;
+  filter:grayscale(40%) sepia(30%) contrast(105%);
+}
+
+/* TEXTO */
+p{
+  font-size:16px;
+}
+
+/* FIRMA */
+.signature{
+  margin-top:32px;
+  font-style:italic;
+  text-align:right;
+  opacity:0;
+  transition:3s;
+}
+
+/* FINAL */
+.final{
+  margin-top:36px;
+  text-align:center;
+  font-weight:bold;
+  opacity:0;
+  transition:4s;
+  color:#c08b8b;
+}
+</style>
+</head>
+
+<body>
+
+<div class="envelope" onclick="openLetter()"></div>
+
+<div class="letter" id="letter">
+<h1>Para mi amada Belén</h1>
+
+<div class="photo">
+<img src="PEGÁ_ACÁ_TU_FOTO_1">
+</div>
+
+<div class="photo">
+<img src="PEGÁ_ACÁ_TU_FOTO_2">
+</div>
+
+<p id="text"></p>
+
+<div class="photo">
+<img src="PEGÁ_ACÁ_TU_FOTO_3">
+</div>
+
+<div class="photo">
+<img src="PEGÁ_ACÁ_TU_FOTO_4">
+</div>
+
+<p id="quote"></p>
+
+<div class="signature" id="sign">
+— Con todo mi amor,  
+<br>Augusto
+</div>
+
+<div class="final" id="final">
+Belén & Augusto  
+<br>Para siempre
+</div>
+</div>
+
+<script>
+const message = `Mi querida Belén,
+
+Entre sombras suaves y promesas silenciosas,
+mi corazón aprendió a latir con el tuyo.
+
+No por destino,
+sino por elección.
+
+Porque incluso en la noche más oscura,
+tu nombre sigue siendo mi luz.`;
+
+const quote = `“El amor no necesita del tiempo,
+porque habita en la eternidad.”`;
+
+function typeText(id,text,speed){
+  let i=0;
+  const el=document.getElementById(id);
+  el.textContent="";
+  const t=setInterval(()=>{
+    el.textContent+=text[i++];
+    if(i>=text.length)clearInterval(t);
+  },speed);
+}
+
+function openLetter(){
+  document.querySelector(".envelope").style.display="none";
+  const l=document.getElementById("letter");
+  l.style.opacity=1;
+  l.style.transform="translateY(0)";
+  setTimeout(()=>typeText("text",message,45),600);
+  setTimeout(()=>typeText("quote",quote,55),4200);
+  setTimeout(()=>document.getElementById("sign").style.opacity=1,6800);
+  setTimeout(()=>document.getElementById("final").style.opacity=1,8600);
+}
+</script>
+
+</body>
+</html>
